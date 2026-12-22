@@ -41,7 +41,7 @@ jobs:
         cd .. && rm -rf temp_x265
         
         echo "Getting current SHA for SVT-AV1..."
-        git clone --depth 1 https://gitlab.com/AOMediaCodec/SVT-AV1.git temp_svtav1
+        git clone --depth 1 https://github.com/AOMediaCodec/SVT-AV1.git temp_svtav1
         cd temp_svtav1
         SVTAV1_SHA=$(git rev-parse HEAD)
         cd .. && rm -rf temp_svtav1
@@ -869,7 +869,7 @@ jobs:
             revision: ${{ needs.check-updates.outputs.x265_sha }}
           - id: svtav1
             project_name: SVT-AV1
-            repository_url: https://gitlab.com/AOMediaCodec/SVT-AV1.git
+            repository_url: https://github.com/AOMediaCodec/SVT-AV1.git
             revision: ${{ needs.check-updates.outputs.svtav1_sha }}
 
     steps:

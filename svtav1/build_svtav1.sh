@@ -8,7 +8,7 @@ BUILD_CCFLAGS=${BUILD_CCFLAGS:-"-Ofast -ffast-math -fomit-frame-pointer -flto=fu
 BUILD_LDFLAGS=${BUILD_LDFLAGS:-"-static -static-libgcc -flto=full -Wl,--gc-sections -Wl,--strip-all -Wl,-O2"}
 
 SVTAV1_REV=${SVTAV1_REV:-}
-SVTAV1_BRANCH=${SVTAV1_BRANCH:-"master"}
+SVTAV1_BRANCH=${SVTAV1_BRANCH:-"main"}
 
 PKGCONFIG=pkg-config
 CMAKE_TARGET="MSYS Makefiles"
@@ -132,10 +132,11 @@ fi
 
 if [ -d "SVT-AV1" ]; then
     cd SVT-AV1
+    git remote set-url origin https://github.com/AOMediaCodec/SVT-AV1.git
     git fetch origin
     cd ..
 else
-    git clone https://gitlab.com/AOMediaCodec/SVT-AV1.git
+    git clone https://github.com/AOMediaCodec/SVT-AV1.git
 fi
 
 cd SVT-AV1
